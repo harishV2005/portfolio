@@ -25,6 +25,7 @@ export interface ArchiveWork {
   year: number;
   stack: string[];
   repoUrl: string;
+  liveUrl?: string;
   footerMeta: string;
   searchKeywords: string;
   cardVariant: 'agri' | 'surface' | 'dark' | 'wide';
@@ -41,6 +42,7 @@ export interface ExperienceItem {
   period: string;
   projectTitle: string;
   repoUrl: string;
+  liveUrl?: string;
   summary: string;
   stack: string[];
   bullets: string[];
@@ -130,6 +132,7 @@ export const ARCHIVE_WORKS: ArchiveWork[] = [
     year: 2025,
     stack: ['React 19', 'TypeScript', 'Vite', 'Motion'],
     repoUrl: 'https://github.com/harishV2005/Learn_algorithm',
+    liveUrl: 'https://tracelab-1.ai.studio/#alg=quick&arr=29,10,14,37,13,22,8&target=14',
     footerMeta: 'Java · C++ · Python',
     searchKeywords:
       'tracelab algorithm visualizer bubble selection insertion merge quick sort linear binary search java c++ python react 19 typescript vite motion',
@@ -191,6 +194,7 @@ export const ARCHIVE_WORKS: ArchiveWork[] = [
     year: 2025,
     stack: ['Python', 'Pandas', 'Scikit-learn', 'Streamlit', 'Pickle'],
     repoUrl: 'https://github.com/harishV2005/salary-predictor',
+    liveUrl: 'https://harish-venkatachalam-tech-salary-predictor.hf.space/',
     footerMeta: 'Edunet Foundation',
     searchKeywords:
       'tech salary predictor edunet foundation machine learning intern python pandas scikit-learn linear regression streamlit pickle r2 mse',
@@ -254,6 +258,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: 'July 2025 – September 2025',
     projectTitle: 'Project: Tech Salary Predictor',
     repoUrl: 'https://github.com/harishV2005/salary-predictor',
+    liveUrl: 'https://harish-venkatachalam-tech-salary-predictor.hf.space/',
     summary:
       'Built a machine learning application that estimates technology-sector salaries based on professional domain, years of experience and prediction year.',
     stack: ['Python', 'Pandas', 'Scikit-learn', 'Streamlit', 'Pickle'],

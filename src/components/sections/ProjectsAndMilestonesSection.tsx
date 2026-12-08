@@ -163,6 +163,17 @@ export function ProjectsSection({ onNavigateView }: ProjectsSectionProps) {
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
+                href="https://tracelab-1.ai.studio/#alg=quick&arr=29,10,14,37,13,22,8&target=14"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-accent-cobalt text-on-accent-cobalt dark:bg-accent-lime dark:text-on-accent-lime hover:opacity-90 transition-opacity duration-state-change text-body-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cobalt"
+              >
+                <span>Live Demo</span>
+                <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                  arrow_outward
+                </span>
+              </a>
+              <a
                 href="https://github.com/harishV2005/Learn_algorithm"
                 target="_blank"
                 rel="noopener noreferrer"

@@ -43,17 +43,32 @@ export function ExperienceSection() {
                 <h4 className="font-headline text-title-lg md:text-headline-sm text-light-on-surface dark:text-dark-on-surface">
                   {exp.projectTitle.replace(/^Project:\s*/, '')}
                 </h4>
-                <a
-                  href={exp.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-light-on-surface dark:bg-dark-on-surface text-light-surface dark:text-dark-surface hover:bg-accent-lime hover:text-on-accent-lime font-mono text-mono-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cobalt"
-                >
-                  <span>Repository</span>
-                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                    arrow_outward
-                  </span>
-                </a>
+                <div className="flex flex-wrap items-center gap-2">
+                  {exp.liveUrl && (
+                    <a
+                      href={exp.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-accent-cobalt text-on-accent-cobalt dark:bg-accent-lime dark:text-on-accent-lime hover:opacity-90 font-mono text-mono-sm font-semibold transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cobalt"
+                    >
+                      <span>Live Demo</span>
+                      <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                        arrow_outward
+                      </span>
+                    </a>
+                  )}
+                  <a
+                    href={exp.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-light-on-surface dark:bg-dark-on-surface text-light-surface dark:text-dark-surface hover:bg-accent-lime hover:text-on-accent-lime font-mono text-mono-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cobalt"
+                  >
+                    <span>Repository</span>
+                    <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                      arrow_outward
+                    </span>
+                  </a>
+                </div>
               </div>
 
               <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed">

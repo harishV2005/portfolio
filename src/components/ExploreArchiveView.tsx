@@ -221,6 +221,22 @@ export function ExploreArchiveView() {
                           >
                             Details
                           </button>
+                          {work.liveUrl && (
+                            <a
+                              href={work.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-accent-lime text-on-accent-lime font-mono text-mono-sm font-semibold hover:opacity-90 transition-opacity"
+                            >
+                              <span>Live Demo</span>
+                              <span
+                                className="material-symbols-outlined text-body-md"
+                                aria-hidden="true"
+                              >
+                                arrow_outward
+                              </span>
+                            </a>
+                          )}
                           <a
                             href={work.repoUrl}
                             target="_blank"
@@ -278,7 +294,23 @@ export function ExploreArchiveView() {
                         ))}
                       </div>
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          {work.liveUrl && (
+                            <a
+                              href={work.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-light-on-surface text-light-surface font-mono text-mono-sm font-semibold hover:opacity-90 transition-opacity"
+                            >
+                              <span>Live Demo</span>
+                              <span
+                                className="material-symbols-outlined text-body-md"
+                                aria-hidden="true"
+                              >
+                                arrow_outward
+                              </span>
+                            </a>
+                          )}
                           <a
                             href={work.repoUrl}
                             target="_blank"
@@ -346,12 +378,32 @@ export function ExploreArchiveView() {
                         ))}
                       </div>
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          {work.liveUrl && (
+                            <a
+                              href={work.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-accent-lime text-on-accent-lime font-mono text-mono-sm font-semibold hover:opacity-90 transition-opacity"
+                            >
+                              <span>Live Demo</span>
+                              <span
+                                className="material-symbols-outlined text-body-md"
+                                aria-hidden="true"
+                              >
+                                arrow_outward
+                              </span>
+                            </a>
+                          )}
                           <a
                             href={work.repoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-accent-lime text-on-accent-lime font-mono text-mono-sm font-semibold hover:opacity-90 transition-opacity"
+                            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-sm font-mono text-mono-sm font-semibold transition-opacity ${
+                              work.liveUrl
+                                ? 'border border-dark-outline bg-dark-surface-container text-dark-on-surface hover:border-accent-lime'
+                                : 'bg-accent-lime text-on-accent-lime hover:opacity-90'
+                            }`}
                           >
                             <span>View Repository</span>
                             <span
@@ -414,7 +466,23 @@ export function ExploreArchiveView() {
                       ))}
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {work.liveUrl && (
+                          <a
+                            href={work.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-accent-cobalt text-on-accent-cobalt dark:bg-accent-lime dark:text-on-accent-lime font-mono text-mono-sm font-semibold hover:opacity-90 transition-opacity"
+                          >
+                            <span>Live Demo</span>
+                            <span
+                              className="material-symbols-outlined text-body-md"
+                              aria-hidden="true"
+                            >
+                              arrow_outward
+                            </span>
+                          </a>
+                        )}
                         <a
                           href={work.repoUrl}
                           target="_blank"

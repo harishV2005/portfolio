@@ -115,17 +115,32 @@ export function ProjectDetailModal({ work, onClose }: ProjectDetailModalProps) {
           <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
             {work.footerMeta}
           </span>
-          <a
-            href={work.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-light-on-surface dark:bg-dark-on-surface text-light-surface dark:text-dark-surface hover:bg-accent-lime hover:text-on-accent-lime transition-colors font-mono text-label-lg uppercase"
-          >
-            <span>Open GitHub Repository</span>
-            <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
-              arrow_outward
-            </span>
-          </a>
+          <div className="flex flex-wrap items-center gap-2.5">
+            {work.liveUrl && (
+              <a
+                href={work.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-accent-cobalt text-on-accent-cobalt dark:bg-accent-lime dark:text-on-accent-lime hover:opacity-90 transition-opacity font-mono text-label-lg uppercase font-semibold"
+              >
+                <span>Open Live Demo</span>
+                <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+                  arrow_outward
+                </span>
+              </a>
+            )}
+            <a
+              href={work.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-light-on-surface dark:bg-dark-on-surface text-light-surface dark:text-dark-surface hover:bg-accent-lime hover:text-on-accent-lime transition-colors font-mono text-label-lg uppercase"
+            >
+              <span>Open GitHub Repository</span>
+              <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+                arrow_outward
+              </span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
