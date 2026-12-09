@@ -5,7 +5,7 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="scroll-mt-16 md:scroll-mt-20 max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24 border-b border-light-outline dark:border-dark-outline"
+      className="scroll-mt-16 md:scroll-mt-20 w-full px-5 md:px-10 lg:px-14 xl:px-16 py-16 md:py-24 border-b border-light-outline dark:border-dark-outline"
     >
       <div className="flex flex-col gap-3 mb-10 md:mb-14">
         <span className="font-mono text-mono-sm text-accent-strong dark:text-accent">

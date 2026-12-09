@@ -71,7 +71,7 @@ export function ExploreArchiveView() {
   return (
     <main id="main-content" className="flex-1">
       {/* Editorial Page Header */}
-      <section className="max-w-7xl mx-auto px-5 md:px-8 pt-8 pb-6 md:pt-14 md:pb-10 border-b border-light-outline dark:border-dark-outline">
+      <section className="w-full px-5 md:px-10 lg:px-14 xl:px-16 pt-8 pb-6 md:pt-14 md:pb-10 border-b border-light-outline dark:border-dark-outline">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
           <div className="lg:col-span-8 flex flex-col gap-3 md:gap-4">
             <span className="font-mono text-mono-sm text-accent-strong dark:text-accent">
@@ -97,7 +97,7 @@ export function ExploreArchiveView() {
       </section>
 
       {/* Search & Filter Control Bar */}
-      <section className="max-w-7xl mx-auto px-5 md:px-8 py-5 md:py-8 border-b border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-low">
+      <section className="w-full px-5 md:px-10 lg:px-14 xl:px-16 py-5 md:py-8 border-b border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-low">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-center">
           {/* Search Input */}
           <div className="md:col-span-6 relative">
@@ -175,7 +175,7 @@ export function ExploreArchiveView() {
       </section>
 
       {/* Results Grid */}
-      <section className="max-w-7xl mx-auto px-5 md:px-8 py-8 md:py-14">
+      <section className="w-full px-5 md:px-10 lg:px-14 xl:px-16 py-8 md:py-14">
         {filteredWorks.length > 0 ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-6 items-stretch">
             {filteredWorks.map((work) => (

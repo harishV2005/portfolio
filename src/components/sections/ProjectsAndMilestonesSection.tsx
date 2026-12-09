@@ -29,7 +29,7 @@ export function ProjectsSection({ onNavigateView }: ProjectsSectionProps) {
   return (
     <section
       id="projects"
-      className="scroll-mt-16 md:scroll-mt-20 max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24 border-b border-light-outline dark:border-dark-outline"
+      className="scroll-mt-16 md:scroll-mt-20 w-full px-5 md:px-10 lg:px-14 xl:px-16 py-16 md:py-24 border-b border-light-outline dark:border-dark-outline"
     >
       <div className="flex flex-wrap items-end justify-between gap-4 mb-12 md:mb-16">
         <div className="flex flex-col gap-3">
@@ -239,7 +239,7 @@ export function MilestonesAndEducationSection() {
 
   return (
     <section className="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline dark:border-dark-outline">
-      <div className="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+      <div className="w-full px-5 md:px-10 lg:px-14 xl:px-16 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
         {/* Left: Milestones & Recognition */}
         <div className="lg:col-span-6 flex flex-col gap-6">
           <div className="flex flex-col gap-2">

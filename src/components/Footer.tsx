@@ -13,7 +13,7 @@ export function Footer({ onNavigateView }: FooterProps) {
   return (
     <footer className="bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline py-8 md:py-10">
       {/* Desktop Footer */}
-      <div className="hidden md:flex max-w-7xl mx-auto px-8 items-center justify-between gap-6">
+      <div className="hidden md:flex w-full px-6 md:px-10 lg:px-14 xl:px-16 items-center justify-between gap-6">
         <div className="flex flex-col gap-1">
           <button
             type="button"

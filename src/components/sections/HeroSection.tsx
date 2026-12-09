@@ -29,7 +29,7 @@ export function HeroSection() {
   return (
     <section
       aria-label="Introduction"
-      className="max-w-7xl mx-auto px-5 md:px-8 pt-10 pb-12 md:pt-16 md:pb-16 border-b border-light-outline dark:border-dark-outline"
+      className="w-full px-5 md:px-10 lg:px-14 xl:px-16 pt-10 pb-12 md:pt-16 md:pb-16 border-b border-light-outline dark:border-dark-outline"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
         {/* Left Editorial Web Hero Column */}
@@ -46,7 +46,7 @@ export function HeroSection() {
               </span>
             </h1>
 
-            <p className="font-body text-body-md md:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-xl text-pretty leading-relaxed">
+            <p className="font-body text-body-md md:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl text-pretty leading-relaxed">
               I&apos;m an Information Technology undergraduate focused on Java engineering,
               full-stack React &amp; TypeScript applications, and practical AI workflows.
             </p>
@@ -98,7 +98,7 @@ export function HeroSection() {
 
         {/* Right Studio Photography Showcase */}
         <div className="lg:col-span-5 flex flex-col">
-          <div className="relative flex-1 min-h-[340px] sm:min-h-[420px] max-h-[500px] lg:max-h-[480px] lg:min-h-full rounded-md overflow-hidden border border-light-outline dark:border-dark-outline bg-white dark:bg-dark-surface-container">
+          <div className="relative flex-1 min-h-[340px] sm:min-h-[420px] max-h-[520px] lg:max-h-[540px] lg:min-h-full rounded-md overflow-hidden border border-light-outline dark:border-dark-outline bg-white dark:bg-dark-surface-container">
             {!imgError ? (
               <img
                 src={HERO_PORTRAIT_IMAGE}

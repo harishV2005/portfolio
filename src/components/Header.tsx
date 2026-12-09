@@ -64,7 +64,7 @@ export function Header({
       </a>
 
       {/* Clean 3-Zone Desktop Header */}
-      <div className="hidden md:flex max-w-7xl mx-auto px-6 lg:px-8 h-18 items-center justify-between gap-4 lg:gap-8">
+      <div className="hidden md:flex w-full px-6 md:px-10 lg:px-14 xl:px-16 h-18 items-center justify-between gap-4 lg:gap-8">
         <a
           href="#top"
           onClick={(e) => {

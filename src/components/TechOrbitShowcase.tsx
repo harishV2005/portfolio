@@ -126,7 +126,8 @@ export function TechOrbitShowcase() {
   const blendsRef = useRef<number[]>(
     TECH_ORBIT_ITEMS.map((_, idx) => (idx === displayIndex ? 1 : 0))
   );
-  const orbitDegRef = useRef<number>(0);
+  // Start at -90deg so slot 0 sits at 12 o'clock and the ring is mirror-symmetric
+  const orbitDegRef = useRef<number>(-90);
   const currentAnglesRef = useRef<number[]>(
     TECH_ORBIT_ITEMS.map((_, idx) => {
       const slot = idx === 0 ? 0 : idx - 1;
@@ -149,10 +150,16 @@ export function TechOrbitShowcase() {
 
       const currentRadius = radiusRef.current;
       const currentActive = displayIndexRef.current;
+      const centerScale = currentRadius < 150 ? 1.55 : 1.68;
 
       if (currentActive !== prevActiveRef.current) {
         const prevActive = prevActiveRef.current;
-        ringSlotsRef.current[prevActive] = ringSlotsRef.current[currentActive];
+        const targetSlot = ringSlotsRef.current[currentActive];
+        ringSlotsRef.current[prevActive] = targetSlot;
+        // If emerging from center, align angle immediately so it travels straight along the vacated radial spoke
+        if (blends[prevActive] > 0.5) {
+          currentAnglesRef.current[prevActive] = (targetSlot / ringCount) * 360;
+        }
         prevActiveRef.current = currentActive;
       }
 
@@ -183,9 +190,9 @@ export function TechOrbitShowcase() {
 
         const x = ringX * (1 - b);
         const y = ringY * (1 - b);
-        const scale = 1 + b * 0.95;
+        const scale = 1 + b * (centerScale - 1);
 
-        el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
+        el.style.transform = `translate3d(calc(-50% + ${x.toFixed(2)}px), calc(-50% + ${y.toFixed(2)}px), 0) scale(${scale.toFixed(3)})`;
         el.style.zIndex = i === currentActive ? '30' : String(10 + Math.round(b * 15));
       }
     };
@@ -351,13 +358,13 @@ export function TechOrbitShowcase() {
               aria-hidden="true"
             />
             <div
-              className="absolute w-32 h-32 sm:w-44 sm:h-44 rounded-full border border-light-outline dark:border-dark-outline bg-light-surface-container-low/80 dark:bg-dark-surface-container/80 pointer-events-none"
+              className="absolute w-[116px] h-[116px] sm:w-[152px] sm:h-[152px] rounded-full border border-light-outline dark:border-dark-outline bg-light-surface-container-low/80 dark:bg-dark-surface-container/80 pointer-events-none"
               aria-hidden="true"
             />
 
-            {/* Center Label Under Active Enlarged Icon */}
-            <div className="absolute bottom-[68px] sm:bottom-[142px] z-20 pointer-events-none text-center px-3">
-              <span className="inline-block px-2.5 py-0.5 rounded-sm bg-accent text-on-accent font-mono text-mono-sm font-semibold shadow-xs">
+            {/* Center Label Cleanly Spaced Below Inner Spotlight Ring */}
+            <div className="absolute left-1/2 -translate-x-1/2 top-[calc(50%+66px)] sm:top-[calc(50%+90px)] z-20 pointer-events-none text-center">
+              <span className="inline-block px-2.5 py-0.5 rounded-sm bg-accent text-on-accent font-mono text-mono-sm font-semibold shadow-xs whitespace-nowrap">
                 {activeItem.name}
               </span>
             </div>
@@ -372,9 +379,9 @@ export function TechOrbitShowcase() {
                     itemRefs.current[index] = el;
                   }}
                   aria-label={tech.name}
-                  className={`absolute left-1/2 top-1/2 -ml-6 -mt-6 sm:-ml-7 sm:-mt-7 w-12 h-12 sm:w-14 sm:h-14 rounded-md flex items-center justify-center pointer-events-none transition-colors duration-150 ${
+                  className={`absolute left-1/2 top-1/2 w-12 h-12 sm:w-14 sm:h-14 rounded-md flex items-center justify-center pointer-events-none transition-colors duration-150 ${
                     isActive
-                      ? 'bg-light-surface dark:bg-dark-surface-container-high border-2 border-accent shadow-lg text-light-on-surface dark:text-dark-on-surface'
+                      ? 'bg-light-surface dark:bg-dark-surface-container-high border-[1.5px] border-accent shadow-lg text-light-on-surface dark:text-dark-on-surface'
                       : 'bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline shadow-xs text-light-on-surface dark:text-dark-on-surface'
                   }`}
                 >

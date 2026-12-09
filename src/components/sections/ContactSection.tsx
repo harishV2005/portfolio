@@ -20,7 +20,7 @@ export function ContactSection() {
       id="contact"
       className="scroll-mt-16 md:scroll-mt-20 bg-light-on-surface dark:bg-dark-surface-container-high text-light-surface dark:text-dark-on-surface py-12 md:py-24"
     >
-      <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-6 md:gap-10">
+      <div className="w-full px-5 md:px-10 lg:px-14 xl:px-16 flex flex-col gap-6 md:gap-10">
         <div className="flex flex-col gap-3 md:gap-4">
           <span className="font-mono text-mono-sm text-accent">Contact</span>
           <h2 className="font-display text-headline-lg-mobile md:text-display-lg text-light-surface dark:text-dark-on-surface max-w-3xl text-balance">
