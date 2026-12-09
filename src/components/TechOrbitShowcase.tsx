@@ -118,23 +118,43 @@ export function TechOrbitShowcase() {
     return () => window.clearInterval(interval);
   }, [isPaused, hoveredSkillOrbitIndex, isOnScreen, prefersReducedMotion]);
 
-  // Smooth orbital rotation + center-to-ring glide; pauses RAF cleanly when off screen
+  // Smooth orbital rotation + center-to-ring glide; remaining (N - 1) icons stay evenly spaced with no empty gap
+  const ringSlotsRef = useRef<number[]>(
+    TECH_ORBIT_ITEMS.map((_, idx) => (idx === 0 ? 0 : idx - 1))
+  );
+  const prevActiveRef = useRef<number>(displayIndex);
+  const blendsRef = useRef<number[]>(
+    TECH_ORBIT_ITEMS.map((_, idx) => (idx === displayIndex ? 1 : 0))
+  );
+  const orbitDegRef = useRef<number>(0);
+  const currentAnglesRef = useRef<number[]>(
+    TECH_ORBIT_ITEMS.map((_, idx) => {
+      const slot = idx === 0 ? 0 : idx - 1;
+      return (slot / Math.max(1, TECH_ORBIT_ITEMS.length - 1)) * 360;
+    })
+  );
+
   useEffect(() => {
     const count = TECH_ORBIT_ITEMS.length;
-    const blends = new Array<number>(count).fill(0);
-    blends[displayIndexRef.current] = 1;
+    const ringCount = Math.max(1, count - 1);
+    const blends = blendsRef.current;
 
-    let orbitDeg = 0;
     let lastTime = performance.now();
     let rafId = 0;
 
     const positionItems = (dt: number) => {
       if (!isPausedRef.current && !prefersReducedMotion) {
-        orbitDeg = (orbitDeg + dt * 18) % 360;
+        orbitDegRef.current = (orbitDegRef.current + dt * 18) % 360;
       }
 
       const currentRadius = radiusRef.current;
       const currentActive = displayIndexRef.current;
+
+      if (currentActive !== prevActiveRef.current) {
+        const prevActive = prevActiveRef.current;
+        ringSlotsRef.current[prevActive] = ringSlotsRef.current[currentActive];
+        prevActiveRef.current = currentActive;
+      }
 
       for (let i = 0; i < count; i++) {
         const el = itemRefs.current[i];
@@ -147,8 +167,17 @@ export function TechOrbitShowcase() {
           blends[i] += (targetBlend - blends[i]) * Math.min(1, dt * 11);
         }
 
+        const targetBaseAngle = (ringSlotsRef.current[i] / ringCount) * 360;
+        if (prefersReducedMotion) {
+          currentAnglesRef.current[i] = targetBaseAngle;
+        } else {
+          const diff = ((targetBaseAngle - currentAnglesRef.current[i] + 540) % 360) - 180;
+          currentAnglesRef.current[i] =
+            (currentAnglesRef.current[i] + diff * Math.min(1, dt * 12) + 360) % 360;
+        }
+
         const b = blends[i];
-        const angleRad = (((i / count) * 360 + orbitDeg) * Math.PI) / 180;
+        const angleRad = ((currentAnglesRef.current[i] + orbitDegRef.current) * Math.PI) / 180;
         const ringX = Math.cos(angleRad) * currentRadius;
         const ringY = Math.sin(angleRad) * currentRadius;
 
@@ -176,7 +205,7 @@ export function TechOrbitShowcase() {
 
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, [isOnScreen, prefersReducedMotion, displayIndex]);
+  }, [isOnScreen, prefersReducedMotion]);
 
   const allSkills: DirectorySkill[] = useMemo(() => {
     const orbital: DirectorySkill[] = TECH_ORBIT_ITEMS.map((item, idx) => ({

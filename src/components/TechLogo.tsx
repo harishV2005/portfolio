@@ -148,6 +148,15 @@ export const TECH_ORBIT_ITEMS: TechOrbitItem[] = [
     accentColor: '#00C4CC',
     description: 'System diagrams, presentation graphics, and visual asset layouts.',
   },
+  {
+    id: 'selenium',
+    name: 'Selenium',
+    category: 'Test Automation',
+    proficiency: 'Applied',
+    group: 'ai-tools',
+    accentColor: '#43B02A',
+    description: 'Browser automation, UI test scripting, and end-to-end web testing workflows.',
+  },
 ];
 
 export const CORE_FOUNDATION_SKILLS: FoundationSkillItem[] = [
@@ -448,6 +457,29 @@ export function TechLogo({ id, className = 'w-7 h-7' }: TechLogoProps) {
           <path
             d="M29.8 29.2c-1.5 1.8-3.6 2.8-6 2.8-4.3 0-7.3-3.2-7.3-7.8 0-4.9 3.4-8.4 7.8-8.4 2.3 0 4.2.9 5.3 2.4l-2.3 1.9c-.8-.9-1.7-1.4-2.9-1.4-2.6 0-4.5 2.2-4.5 5.4 0 3 1.7 5 4.2 5 1.5 0 2.7-.6 3.6-1.8l2.1 1.9z"
             fill="#FFFFFF"
+          />
+        </svg>
+      );
+
+    case 'selenium':
+      return (
+        <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+          <rect x="7" y="7" width="34" height="34" rx="6" fill="#43B02A" />
+          <path
+            d="M14.5 29.8c0 2.4 1.9 3.8 4.4 3.8 2.6 0 4.3-1.4 4.3-3.6 0-1.9-1.2-2.9-3.4-3.5l-1.4-.4c-1.1-.3-1.6-.7-1.6-1.4 0-.8.7-1.4 1.8-1.4 1.1 0 1.9.5 2.3 1.4l1.9-1c-.7-1.5-2.1-2.4-4.2-2.4-2.4 0-4.1 1.4-4.1 3.5 0 1.8 1.2 2.8 3.2 3.4l1.4.4c1.2.3 1.8.8 1.8 1.5 0 .9-.8 1.5-2 1.5-1.3 0-2.2-.6-2.6-1.6l-1.8.3z"
+            fill="#FFFFFF"
+          />
+          <path
+            d="M29.4 23.2c-2.8 0-4.8 2.1-4.8 5.2 0 3.2 2 5.2 5 5.2 2 0 3.5-.9 4.3-2.3l-1.8-1c-.5.8-1.4 1.3-2.4 1.3-1.5 0-2.5-.9-2.7-2.4h7.1c.1-.3.1-.7.1-1.1 0-2.9-1.9-4.9-4.8-4.9zm-2.3 4.2c.3-1.4 1.2-2.2 2.4-2.2 1.3 0 2.2.8 2.4 2.2h-4.8z"
+            fill="#FFFFFF"
+          />
+          <path
+            d="M27 17.6l3.4 3.4 7.2-7.6"
+            stroke="#FFFFFF"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
           />
         </svg>
       );
