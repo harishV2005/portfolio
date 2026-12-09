@@ -10,17 +10,19 @@ export type PortfolioSectionId =
 
 export type ArchiveCategory = 'all' | 'ai' | 'web' | 'algorithms' | 'internship';
 
+export const LOCATION = 'Tamil Nadu, India';
+export const AVAILABILITY = 'Available from: mid-2027';
+export const RESUME_URL = '/resume/Harish_V_Resume.pdf';
+
 export interface ArchiveWork {
   id: string;
   title: string;
+  /** Short title used for alphabetical A–Z sorting */
   subtitle: string;
-  mobileTitle: string;
   kicker: string;
-  mobileKicker: string;
   badge: string;
-  badgeTone: 'lime' | 'cobalt' | 'dark' | 'terracotta';
+  badgeTone: 'accent' | 'accent-strong' | 'dark' | 'terracotta';
   description: string;
-  mobileDescription: string;
   categories: Exclude<ArchiveCategory, 'all'>[];
   year: number;
   stack: string[];
@@ -56,15 +58,11 @@ export const ARCHIVE_WORKS: ArchiveWork[] = [
     id: 'agriseva-ai',
     title: 'AgriSeva AI — Intelligent Farming Assistant',
     subtitle: 'AgriSeva AI',
-    mobileTitle: 'AgriSeva AI — Farming Assistant',
     kicker: 'FINAL YEAR PROJECT · 2026',
-    mobileKicker: 'FINAL YEAR · AI AGENTS',
     badge: 'AI Agents',
-    badgeTone: 'lime',
+    badgeTone: 'accent',
     description:
       'Multi-agent agricultural assistance platform with Crop Health, Weather, Market Price, Government Scheme, and Finance Agents localized in English, Hindi, and Tamil.',
-    mobileDescription:
-      'Crop Health, Weather, Market, Scheme & Finance Agents in EN, HI & TA.',
     categories: ['ai', 'web'],
     year: 2026,
     stack: ['React 19', 'TypeScript', 'Google Gemini', 'Firebase', 'Node.js', 'OpenWeatherMap'],
@@ -88,15 +86,11 @@ export const ARCHIVE_WORKS: ArchiveWork[] = [
     id: 'calculus-hub',
     title: 'Calculus Hub — Mathematics Q&A Community',
     subtitle: 'Calculus Hub',
-    mobileTitle: 'Calculus Hub — Math Q&A',
     kicker: 'TEAM PROJECT · 2025',
-    mobileKicker: 'TEAM PROJECT · KATEX',
     badge: 'KaTeX + Supabase',
-    badgeTone: 'cobalt',
+    badgeTone: 'accent-strong',
     description:
       'Collaborative Q&A platform for mathematics learners featuring KaTeX equation rendering, math symbol picker, community voting, and multilingual translation.',
-    mobileDescription:
-      'Collaborative math Q&A with KaTeX rendering, symbol picker, and Supabase.',
     categories: ['web'],
     year: 2025,
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'KaTeX'],
@@ -119,15 +113,11 @@ export const ARCHIVE_WORKS: ArchiveWork[] = [
     id: 'tracelab',
     title: 'TraceLab — Interactive Algorithm Visualizer',
     subtitle: 'TraceLab',
-    mobileTitle: 'TraceLab — Algorithm Visualizer',
     kicker: 'PERSONAL PROJECT · 2025',
-    mobileKicker: 'PERSONAL · ALGORITHMS',
     badge: 'DSA Visualizer',
     badgeTone: 'dark',
     description:
       'Step-by-step execution visualizer for sorting and searching algorithms with live variable tracking, custom input arrays, and Java, C++, and Python code views.',
-    mobileDescription:
-      'Step-by-step sorting & searching visualizer with Java, C++ & Python views.',
     categories: ['algorithms', 'web'],
     year: 2025,
     stack: ['React 19', 'TypeScript', 'Vite', 'Motion'],
@@ -151,15 +141,11 @@ export const ARCHIVE_WORKS: ArchiveWork[] = [
     id: 'parkease',
     title: 'ParkEase — Smart Parking Management',
     subtitle: 'ParkEase',
-    mobileTitle: 'ParkEase — Smart Parking',
     kicker: 'INFOSYS INTERNSHIP · 2025–2026',
-    mobileKicker: 'INFOSYS INTERNSHIP',
     badge: 'Internship',
     badgeTone: 'terracotta',
     description:
       'Multi-role React frontend for drivers, administrators, and parking providers featuring reusable components, auth workflows, and structured dashboard navigation.',
-    mobileDescription:
-      'Multi-role React UI for drivers, administrators, and parking providers.',
     categories: ['internship', 'web'],
     year: 2026,
     stack: ['React', 'JavaScript', 'React Router', 'CSS', 'Git / GitHub'],
@@ -181,15 +167,11 @@ export const ARCHIVE_WORKS: ArchiveWork[] = [
     id: 'salary-predictor',
     title: 'Tech Salary Predictor — Linear Regression App',
     subtitle: 'Tech Salary Predictor',
-    mobileTitle: 'Tech Salary Predictor',
     kicker: 'EDUNET FOUNDATION INTERNSHIP · 2025',
-    mobileKicker: 'EDUNET INTERNSHIP · ML',
     badge: 'Machine Learning',
     badgeTone: 'terracotta',
     description:
       'Estimates technology-sector salaries from domain, years of experience, and prediction year using Pandas preprocessing, LabelEncoder, Scikit-learn, and Streamlit.',
-    mobileDescription:
-      'Linear Regression model in Python & Streamlit (R²: 0.805).',
     categories: ['internship', 'ai'],
     year: 2025,
     stack: ['Python', 'Pandas', 'Scikit-learn', 'Streamlit', 'Pickle'],
@@ -296,56 +278,21 @@ export const ABOUT_CHARACTERISTICS = [
     num: '01',
     title: 'Problem Solver',
     description: 'Enjoys breaking down complex problems into practical solutions.',
-    dotClass: 'bg-accent-lime border border-light-on-surface',
-    surfaceClass: 'bg-light-surface-container dark:bg-dark-surface-container',
   },
   {
     num: '02',
     title: 'Fast Learner',
     description: 'Quickly adapts to new frameworks, technologies and development environments.',
-    dotClass: 'bg-accent-cobalt',
-    surfaceClass: 'bg-light-surface-container-low dark:bg-dark-surface-container-low',
   },
   {
     num: '03',
     title: 'Team Player',
     description: 'Collaborates on projects and contributes to shared development goals.',
-    dotClass: 'bg-accent-terracotta',
-    surfaceClass: 'bg-light-surface-container-low dark:bg-dark-surface-container-low',
   },
   {
     num: '04',
     title: 'Detail Oriented',
     description: 'Values clean code, structured applications and thoughtful user experiences.',
-    dotClass: 'bg-light-on-surface dark:bg-dark-on-surface',
-    surfaceClass: 'bg-light-surface-container dark:bg-dark-surface-container',
-  },
-];
-
-export const TECH_CATEGORIES = [
-  {
-    title: 'WEB DEVELOPMENT',
-    items: ['HTML', 'CSS', 'JavaScript'],
-  },
-  {
-    title: 'DATABASE',
-    items: ['MySQL', 'Supabase', 'Firebase'],
-  },
-  {
-    title: 'CORE COMPUTER SCIENCE',
-    items: ['Data Structures & Algorithms', 'OOP', 'DBMS', 'Computer Networks'],
-  },
-  {
-    title: 'DEVELOPMENT TOOLS',
-    items: ['Git', 'GitHub', 'JDBC', 'n8n'],
-  },
-  {
-    title: 'AI & EMERGING TECH',
-    items: ['Google Gemini', 'Google AI Studio', 'Generative AI', 'AI Automation Workflows'],
-  },
-  {
-    title: 'DESIGN & PRODUCTIVITY',
-    items: ['Canva', 'StarUML', 'Google Stitch', 'Cursor'],
   },
 ];
 

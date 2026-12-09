@@ -9,7 +9,7 @@ export function AboutSection() {
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         <div className="lg:col-span-5 flex flex-col gap-5">
-          <span className="font-mono text-mono-sm text-accent-cobalt dark:text-accent-lime">
+          <span className="font-mono text-mono-sm text-accent-strong dark:text-accent">
             About
           </span>
           <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
@@ -17,7 +17,7 @@ export function AboutSection() {
           </h2>
           <div className="flex flex-col gap-4 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed text-pretty">
             <p>
-              I&apos;m HARISH V, an Information Technology undergraduate passionate about software
+              I&apos;m Harish V, an Information Technology undergraduate passionate about software
               development and emerging technologies.
             </p>
             <p>
@@ -33,7 +33,7 @@ export function AboutSection() {
           </div>
         </div>
 
-        {/* Unboxed Editorial Index List instead of PPT grid boxes */}
+        {/* Unboxed Editorial Index List */}
         <div className="lg:col-span-7 border-y border-light-outline dark:border-dark-outline divide-y divide-light-outline dark:divide-dark-outline">
           {ABOUT_CHARACTERISTICS.map((item) => (
             <article
@@ -44,7 +44,7 @@ export function AboutSection() {
                 <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
                   {item.num}
                 </span>
-                <h3 className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface group-hover:text-accent-cobalt dark:group-hover:text-accent-lime transition-colors">
+                <h3 className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface group-hover:text-accent-strong dark:group-hover:text-accent transition-colors">
                   {item.title}
                 </h3>
               </div>
@@ -67,7 +67,7 @@ export function SkillsSection() {
     >
       <div className="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24">
         <div className="flex flex-col gap-3 mb-10 md:mb-14">
-          <span className="font-mono text-mono-sm text-accent-cobalt dark:text-accent-lime">
+          <span className="font-mono text-mono-sm text-accent-strong dark:text-accent">
             Tech Stack
           </span>
           <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface max-w-2xl text-balance">

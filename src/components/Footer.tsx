@@ -1,3 +1,4 @@
+import { ArrowUp } from 'lucide-react';
 import type { ViewMode } from '../data/portfolio';
 
 interface FooterProps {
@@ -17,9 +18,9 @@ export function Footer({ onNavigateView }: FooterProps) {
           <button
             type="button"
             onClick={() => onNavigateView('portfolio', 'top')}
-            className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-left cursor-pointer"
+            className="font-headline text-title-lg uppercase text-light-on-surface dark:text-dark-on-surface text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong rounded-xs"
           >
-            HARISH V
+            Harish V
           </button>
           <span className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
             &quot;Designed with curiosity. Built with code.&quot;
@@ -31,7 +32,7 @@ export function Footer({ onNavigateView }: FooterProps) {
             href="https://github.com/harishV2005"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors"
+            className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong rounded-xs"
           >
             GitHub
           </a>
@@ -39,7 +40,7 @@ export function Footer({ onNavigateView }: FooterProps) {
             href="https://leetcode.com/u/Harish5057/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors"
+            className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong rounded-xs"
           >
             LeetCode
           </a>
@@ -47,20 +48,20 @@ export function Footer({ onNavigateView }: FooterProps) {
             href="https://www.linkedin.com/in/harishdharani/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors"
+            className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong rounded-xs"
           >
             LinkedIn
           </a>
           <button
             type="button"
             onClick={() => onNavigateView('explore')}
-            className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors cursor-pointer"
+            className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong rounded-xs"
           >
             Explore Archive
           </button>
           <a
             href="mailto:harishvenkatachalam21@gmail.com"
-            className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors"
+            className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong rounded-xs"
           >
             Email
           </a>
@@ -68,12 +69,11 @@ export function Footer({ onNavigateView }: FooterProps) {
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors cursor-pointer"
+            aria-label="Scroll back to top"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
           >
             <span>Top</span>
-            <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-              arrow_upward
-            </span>
+            <ArrowUp className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -81,15 +81,17 @@ export function Footer({ onNavigateView }: FooterProps) {
       {/* Mobile Footer */}
       <div className="md:hidden px-5 flex flex-col gap-3">
         <div className="flex items-center justify-between">
-          <span className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
-            HARISH V
+          <span className="font-headline text-title-lg uppercase text-light-on-surface dark:text-dark-on-surface">
+            Harish V
           </span>
           <button
             type="button"
             onClick={scrollToTop}
-            className="font-mono text-mono-sm underline text-light-on-surface dark:text-dark-on-surface cursor-pointer"
+            aria-label="Scroll back to top"
+            className="inline-flex items-center gap-1 font-mono text-mono-sm underline text-light-on-surface dark:text-dark-on-surface cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong rounded-xs"
           >
-            Top ↑
+            <span>Top</span>
+            <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </div>
         <div className="flex items-center gap-4 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -97,7 +99,7 @@ export function Footer({ onNavigateView }: FooterProps) {
             href="https://github.com/harishV2005"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors"
+            className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong rounded-xs"
           >
             GitHub
           </a>
@@ -105,7 +107,7 @@ export function Footer({ onNavigateView }: FooterProps) {
             href="https://leetcode.com/u/Harish5057/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors"
+            className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong rounded-xs"
           >
             LeetCode
           </a>
@@ -113,13 +115,13 @@ export function Footer({ onNavigateView }: FooterProps) {
             href="https://www.linkedin.com/in/harishdharani/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors"
+            className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong rounded-xs"
           >
             LinkedIn
           </a>
           <a
             href="mailto:harishvenkatachalam21@gmail.com"
-            className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors"
+            className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong rounded-xs"
           >
             Email
           </a>

@@ -2,10 +2,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-accent-lime: #FF4D5A;
-  --color-on-accent-lime: #191A19;
-  --color-accent-cobalt: #B91C1C;
-  --color-on-accent-cobalt: #FFFFFF;
+  --color-accent: #FF4D5A;
+  --color-on-accent: #191A19;
+  --color-accent-strong: #B91C1C;
+  --color-on-accent-strong: #FFFFFF;
   --color-accent-terracotta: #E58B70;
   --color-on-accent-terracotta: #191A19;
   --color-agri-green: #2D5A3C;
@@ -142,16 +142,8 @@
   --transition-timing-function-surface-enter: cubic-bezier(0.2, 0, 0, 1);
 }
 
-.material-symbols-outlined {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  line-height: 1 !important;
-  box-sizing: content-box;
-  overflow: hidden;
-  white-space: nowrap;
-  direction: ltr;
-  vertical-align: middle;
+html {
+  scroll-padding-top: 5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { PortfolioSectionId, ViewMode } from '../data/portfolio';
+import { Download, Menu, Moon, Sun, X } from 'lucide-react';
+import { RESUME_URL, type PortfolioSectionId, type ViewMode } from '../data/portfolio';
 
 interface HeaderProps {
   currentView: ViewMode;
@@ -10,9 +11,9 @@ interface HeaderProps {
 }
 
 const PORTFOLIO_NAV_ITEMS: { id: Exclude<PortfolioSectionId, 'top'>; label: string }[] = [
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
 ];
 
@@ -63,19 +64,19 @@ export function Header({
       </a>
 
       {/* Clean 3-Zone Desktop Header */}
-      <div className="hidden md:flex max-w-7xl mx-auto px-8 h-18 items-center justify-between gap-8">
+      <div className="hidden md:flex max-w-7xl mx-auto px-6 lg:px-8 h-18 items-center justify-between gap-4 lg:gap-8">
         <a
           href="#top"
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick('portfolio', 'top');
           }}
-          className="font-headline text-title-lg tracking-tight text-light-on-surface dark:text-dark-on-surface whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cobalt rounded-xs"
+          className="font-headline text-title-lg tracking-tight uppercase text-light-on-surface dark:text-dark-on-surface whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong rounded-xs"
         >
-          HARISH V
+          Harish V
         </a>
 
-        <nav aria-label="Primary Navigation" className="flex items-center gap-7">
+        <nav aria-label="Primary Navigation" className="flex items-center gap-4 lg:gap-7">
           {PORTFOLIO_NAV_ITEMS.map((item) => {
             const active = isSectionActive(item.id);
             return (
@@ -87,9 +88,9 @@ export function Header({
                   e.preventDefault();
                   handleLinkClick('portfolio', item.id);
                 }}
-                className={`text-body-sm font-medium transition-colors duration-state-change whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cobalt rounded-xs ${
+                className={`text-body-sm font-medium transition-colors duration-state-change whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong rounded-xs ${
                   active
-                    ? 'text-light-on-surface dark:text-dark-on-surface underline underline-offset-8 decoration-2 decoration-accent-lime'
+                    ? 'text-light-on-surface dark:text-dark-on-surface underline underline-offset-8 decoration-2 decoration-accent'
                     : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
                 }`}
               >
@@ -105,9 +106,9 @@ export function Header({
               e.preventDefault();
               handleLinkClick('explore');
             }}
-            className={`text-body-sm font-medium transition-colors duration-state-change whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cobalt rounded-xs ${
+            className={`text-body-sm font-medium transition-colors duration-state-change whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong rounded-xs ${
               currentView === 'explore'
-                ? 'text-light-on-surface dark:text-dark-on-surface underline underline-offset-8 decoration-2 decoration-accent-lime'
+                ? 'text-light-on-surface dark:text-dark-on-surface underline underline-offset-8 decoration-2 decoration-accent'
                 : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
             }`}
           >
@@ -121,9 +122,9 @@ export function Header({
               e.preventDefault();
               handleLinkClick('portfolio', 'contact');
             }}
-            className={`text-body-sm font-medium transition-colors duration-state-change whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cobalt rounded-xs ${
+            className={`text-body-sm font-medium transition-colors duration-state-change whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong rounded-xs ${
               isSectionActive('contact')
-                ? 'text-light-on-surface dark:text-dark-on-surface underline underline-offset-8 decoration-2 decoration-accent-lime'
+                ? 'text-light-on-surface dark:text-dark-on-surface underline underline-offset-8 decoration-2 decoration-accent'
                 : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
             }`}
           >
@@ -131,21 +132,33 @@ export function Header({
           </a>
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 lg:gap-3 shrink-0">
           <button
             type="button"
             onClick={onToggleTheme}
             aria-label={isDark ? 'Switch to light color theme' : 'Switch to dark color theme'}
             title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:border-light-on-surface dark:hover:border-dark-on-surface transition-colors duration-state-change cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cobalt"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:border-light-on-surface dark:hover:border-dark-on-surface transition-colors duration-state-change cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
           >
-            <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
-              {isDark ? 'light_mode' : 'dark_mode'}
-            </span>
+            {isDark ? (
+              <Sun className="w-[18px] h-[18px]" aria-hidden="true" />
+            ) : (
+              <Moon className="w-[18px] h-[18px]" aria-hidden="true" />
+            )}
           </button>
+
+          <a
+            href={RESUME_URL}
+            download="Harish_V_Resume.pdf"
+            className="inline-flex items-center gap-1.5 px-3 lg:px-3.5 py-2 rounded-sm border border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:border-light-on-surface dark:hover:border-dark-on-surface transition-colors duration-state-change text-body-sm font-medium whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
+          >
+            <Download className="w-4 h-4" aria-hidden="true" />
+            <span>Download Resume</span>
+          </a>
+
           <a
             href="mailto:harishvenkatachalam21@gmail.com"
-            className="px-4 py-2 rounded-sm bg-light-on-surface dark:bg-dark-on-surface text-light-surface dark:text-dark-surface hover:bg-accent-lime hover:text-on-accent-lime transition-colors duration-state-change text-body-sm font-medium whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cobalt"
+            className="px-3.5 lg:px-4 py-2 rounded-sm bg-light-on-surface dark:bg-dark-on-surface text-light-surface dark:text-dark-surface hover:bg-accent hover:text-on-accent transition-colors duration-state-change text-body-sm font-medium whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
           >
             Get in Touch
           </a>
@@ -161,31 +174,35 @@ export function Header({
               e.preventDefault();
               handleLinkClick('portfolio', 'top');
             }}
-            className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface whitespace-nowrap shrink-0"
+            className="font-headline text-title-lg uppercase text-light-on-surface dark:text-dark-on-surface whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong rounded-xs"
           >
-            HARISH V
+            Harish V
           </a>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={isDark ? 'Switch to light color theme' : 'Switch to dark color theme'}
-              className="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface cursor-pointer"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
             >
-              <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
-                {isDark ? 'light_mode' : 'dark_mode'}
-              </span>
+              {isDark ? (
+                <Sun className="w-[18px] h-[18px]" aria-hidden="true" />
+              ) : (
+                <Moon className="w-[18px] h-[18px]" aria-hidden="true" />
+              )}
             </button>
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
-              className="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface cursor-pointer"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
             >
-              <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
-                {mobileMenuOpen ? 'close' : 'menu'}
-              </span>
+              {mobileMenuOpen ? (
+                <X className="w-[18px] h-[18px]" aria-hidden="true" />
+              ) : (
+                <Menu className="w-[18px] h-[18px]" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
@@ -207,8 +224,8 @@ export function Header({
                     e.preventDefault();
                     handleLinkClick('portfolio', item.id);
                   }}
-                  className={`py-2 text-body-md font-medium text-light-on-surface dark:text-dark-on-surface ${
-                    active ? 'underline underline-offset-4 decoration-2 decoration-accent-lime' : ''
+                  className={`py-2 text-body-md font-medium text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong rounded-xs ${
+                    active ? 'underline underline-offset-4 decoration-2 decoration-accent' : ''
                   }`}
                 >
                   {item.label}
@@ -222,9 +239,9 @@ export function Header({
                 e.preventDefault();
                 handleLinkClick('explore');
               }}
-              className={`py-2 text-body-md font-medium text-light-on-surface dark:text-dark-on-surface ${
+              className={`py-2 text-body-md font-medium text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong rounded-xs ${
                 currentView === 'explore'
-                  ? 'underline underline-offset-4 decoration-2 decoration-accent-lime'
+                  ? 'underline underline-offset-4 decoration-2 decoration-accent'
                   : ''
               }`}
             >
@@ -237,13 +254,22 @@ export function Header({
                 e.preventDefault();
                 handleLinkClick('portfolio', 'contact');
               }}
-              className={`py-2 text-body-md font-medium text-light-on-surface dark:text-dark-on-surface ${
+              className={`py-2 text-body-md font-medium text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong rounded-xs ${
                 isSectionActive('contact')
-                  ? 'underline underline-offset-4 decoration-2 decoration-accent-lime'
+                  ? 'underline underline-offset-4 decoration-2 decoration-accent'
                   : ''
               }`}
             >
               Contact
+            </a>
+            <a
+              href={RESUME_URL}
+              download="Harish_V_Resume.pdf"
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-2 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-sm border border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-low text-body-sm font-medium text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
+            >
+              <Download className="w-4 h-4" aria-hidden="true" />
+              <span>Download Resume</span>
             </a>
           </nav>
         )}
@@ -252,7 +278,7 @@ export function Header({
       {/* Scroll Progress Hairline */}
       <div
         aria-hidden="true"
-        className="h-[2px] bg-accent-lime transition-[width] duration-75 ease-out"
+        className="h-[2px] bg-accent transition-[width] duration-75 ease-out"
         style={{ width: `${scrollProgress}%` }}
       />
     </header>

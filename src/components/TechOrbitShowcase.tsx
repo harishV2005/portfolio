@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import {
   CORE_FOUNDATION_SKILLS,
   TECH_ORBIT_ITEMS,
@@ -39,12 +40,19 @@ export function TechOrbitShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [hoveredSkillOrbitIndex, setHoveredSkillOrbitIndex] = useState<number | null>(null);
   const [isPaused, setIsPaused] = useState(false);
+  const [isOnScreen, setIsOnScreen] = useState(true);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
   const [activeFilter, setActiveFilter] = useState<SkillFilter>('all');
   const [pinnedSkillId, setPinnedSkillId] = useState<string | null>(null);
   const [radius, setRadius] = useState(() =>
     typeof window !== 'undefined' && window.innerWidth < 640 ? 124 : 196
   );
 
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const displayIndex = hoveredSkillOrbitIndex ?? activeIndex;
   const displayIndexRef = useRef(displayIndex);
@@ -60,6 +68,35 @@ export function TechOrbitShowcase() {
   }, [isPaused]);
 
   useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setPrefersReducedMotion(media.matches);
+    const onChange = (event: MediaQueryListEvent) => {
+      setPrefersReducedMotion(event.matches);
+    };
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+  }, []);
+
+  // Pause orbital animation loop and auto-advance interval when section is off screen
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setIsOnScreen(entry.isIntersecting);
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     const updateRadius = () => {
       const next = window.innerWidth < 640 ? 124 : 196;
       radiusRef.current = next;
@@ -70,16 +107,18 @@ export function TechOrbitShowcase() {
     return () => window.removeEventListener('resize', updateRadius);
   }, []);
 
-  // Advance spotlight technology every 1 second unless manually paused or a Skill Index card is hovered
+  // Advance spotlight technology every 3.5 seconds while on screen unless paused, hovered, or reduced-motion
   useEffect(() => {
-    if (isPaused || hoveredSkillOrbitIndex !== null) return;
+    if (isPaused || hoveredSkillOrbitIndex !== null || !isOnScreen || prefersReducedMotion) {
+      return;
+    }
     const interval = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % TECH_ORBIT_ITEMS.length);
-    }, 1000);
+    }, 3500);
     return () => window.clearInterval(interval);
-  }, [isPaused, hoveredSkillOrbitIndex]);
+  }, [isPaused, hoveredSkillOrbitIndex, isOnScreen, prefersReducedMotion]);
 
-  // Smooth 60fps orbital rotation + smooth center-to-ring glide using direct transforms
+  // Smooth orbital rotation + center-to-ring glide; pauses RAF cleanly when off screen
   useEffect(() => {
     const count = TECH_ORBIT_ITEMS.length;
     const blends = new Array<number>(count).fill(0);
@@ -89,14 +128,7 @@ export function TechOrbitShowcase() {
     let lastTime = performance.now();
     let rafId = 0;
 
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
-      lastTime = now;
-
+    const positionItems = (dt: number) => {
       if (!isPausedRef.current && !prefersReducedMotion) {
         orbitDeg = (orbitDeg + dt * 18) % 360;
       }
@@ -127,13 +159,24 @@ export function TechOrbitShowcase() {
         el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
         el.style.zIndex = i === currentActive ? '30' : String(10 + Math.round(b * 15));
       }
+    };
 
+    positionItems(0.016);
+
+    if (!isOnScreen) {
+      return;
+    }
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      positionItems(dt);
       rafId = window.requestAnimationFrame(tick);
     };
 
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, []);
+  }, [isOnScreen, prefersReducedMotion, displayIndex]);
 
   const allSkills: DirectorySkill[] = useMemo(() => {
     const orbital: DirectorySkill[] = TECH_ORBIT_ITEMS.map((item, idx) => ({
@@ -169,14 +212,14 @@ export function TechOrbitShowcase() {
   const activeBars = getProficiencyBars(activeItem.proficiency);
 
   return (
-    <div className="flex flex-col gap-14 md:gap-16">
+    <div ref={containerRef} className="flex flex-col gap-14 md:gap-16">
       {/* Top Row: Spotlight Inspector + Circular Orbit Stage */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         {/* Left Open-Canvas Web Readout (5 cols) */}
         <div className="lg:col-span-5 flex flex-col gap-6">
           <div className="flex flex-col gap-5 border-b border-light-outline dark:border-dark-outline pb-7">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-mono-sm text-accent-cobalt dark:text-accent-lime">
+              <span className="font-mono text-mono-sm text-accent-strong dark:text-accent">
                 {activeItem.category} · {activeItem.proficiency}
               </span>
               <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
@@ -192,13 +235,16 @@ export function TechOrbitShowcase() {
                 <h3 className="font-display text-headline-md md:text-headline-lg text-light-on-surface dark:text-dark-on-surface truncate">
                   {activeItem.name}
                 </h3>
-                <div className="flex items-center gap-1.5 mt-1" aria-label={`Proficiency: ${activeItem.proficiency}`}>
+                <div
+                  className="flex items-center gap-1.5 mt-1"
+                  aria-label={`Proficiency: ${activeItem.proficiency}`}
+                >
                   {[1, 2, 3].map((step) => (
                     <span
                       key={step}
                       className={`h-1 w-5 rounded-xs transition-colors duration-200 ${
                         step <= activeBars
-                          ? 'bg-accent-cobalt dark:bg-accent-lime'
+                          ? 'bg-accent-strong dark:bg-accent'
                           : 'bg-light-outline dark:bg-dark-outline'
                       }`}
                     />
@@ -219,11 +265,13 @@ export function TechOrbitShowcase() {
                 type="button"
                 onClick={() => setIsPaused((prev) => !prev)}
                 aria-pressed={isPaused}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface hover:border-light-on-surface dark:hover:border-dark-on-surface font-mono text-mono-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface hover:border-light-on-surface dark:hover:border-dark-on-surface font-mono text-mono-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
               >
-                <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
-                  {isPaused ? 'play_arrow' : 'pause'}
-                </span>
+                {isPaused ? (
+                  <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                ) : (
+                  <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+                )}
                 <span>{isPaused ? 'Resume Orbit' : 'Pause Orbit'}</span>
               </button>
 
@@ -236,28 +284,25 @@ export function TechOrbitShowcase() {
                       (prev) => (prev - 1 + TECH_ORBIT_ITEMS.length) % TECH_ORBIT_ITEMS.length
                     )
                   }
-                  className="w-9 h-9 rounded-sm border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface inline-flex items-center justify-center hover:border-light-on-surface dark:hover:border-dark-on-surface transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-sm border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface inline-flex items-center justify-center hover:border-light-on-surface dark:hover:border-dark-on-surface transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
                 >
-                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                    chevron_left
-                  </span>
+                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   aria-label="Next technology"
                   onClick={() => setActiveIndex((prev) => (prev + 1) % TECH_ORBIT_ITEMS.length)}
-                  className="w-9 h-9 rounded-sm border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface inline-flex items-center justify-center hover:border-light-on-surface dark:hover:border-dark-on-surface transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-sm border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface inline-flex items-center justify-center hover:border-light-on-surface dark:hover:border-dark-on-surface transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
                 >
-                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                    chevron_right
-                  </span>
+                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
           </div>
 
           <p className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Hover any skill in the Skill Index below to move it to the center and inspect its details.
+            Hover any skill in the Skill Index below to move it to the center and inspect its
+            details.
           </p>
         </div>
 
@@ -283,7 +328,7 @@ export function TechOrbitShowcase() {
 
             {/* Center Label Under Active Enlarged Icon */}
             <div className="absolute bottom-[68px] sm:bottom-[142px] z-20 pointer-events-none text-center px-3">
-              <span className="inline-block px-2.5 py-0.5 rounded-sm bg-accent-lime text-on-accent-lime font-mono text-mono-sm font-semibold shadow-xs">
+              <span className="inline-block px-2.5 py-0.5 rounded-sm bg-accent text-on-accent font-mono text-mono-sm font-semibold shadow-xs">
                 {activeItem.name}
               </span>
             </div>
@@ -300,7 +345,7 @@ export function TechOrbitShowcase() {
                   aria-label={tech.name}
                   className={`absolute left-1/2 top-1/2 -ml-6 -mt-6 sm:-ml-7 sm:-mt-7 w-12 h-12 sm:w-14 sm:h-14 rounded-md flex items-center justify-center pointer-events-none transition-colors duration-150 ${
                     isActive
-                      ? 'bg-light-surface dark:bg-dark-surface-container-high border-2 border-accent-lime shadow-lg text-light-on-surface dark:text-dark-on-surface'
+                      ? 'bg-light-surface dark:bg-dark-surface-container-high border-2 border-accent shadow-lg text-light-on-surface dark:text-dark-on-surface'
                       : 'bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline shadow-xs text-light-on-surface dark:text-dark-on-surface'
                   }`}
                 >
@@ -338,7 +383,7 @@ export function TechOrbitShowcase() {
                   type="button"
                   onClick={() => setActiveFilter(tab.id)}
                   aria-pressed={selected}
-                  className={`min-h-[36px] px-3 py-1.5 rounded-sm font-mono text-mono-sm transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cobalt ${
+                  className={`min-h-[36px] px-3 py-1.5 rounded-sm font-mono text-mono-sm transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong ${
                     selected
                       ? 'bg-light-on-surface dark:bg-dark-on-surface text-light-surface dark:text-dark-surface'
                       : 'bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline dark:border-dark-outline hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-light-on-surface dark:hover:border-dark-on-surface'
@@ -388,7 +433,7 @@ export function TechOrbitShowcase() {
                   }
                 }}
                 aria-expanded={isPinned}
-                className={`group relative text-left p-5 border-r border-b border-light-outline dark:border-dark-outline transition-colors duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-cobalt flex flex-col justify-between gap-4 min-h-[136px] ${
+                className={`group relative text-left p-5 border-r border-b border-light-outline dark:border-dark-outline transition-colors duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-strong flex flex-col justify-between gap-4 min-h-[136px] ${
                   isPinned
                     ? 'bg-light-surface dark:bg-dark-surface'
                     : 'bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface dark:hover:bg-dark-surface'
@@ -397,7 +442,7 @@ export function TechOrbitShowcase() {
                 {/* Smooth Top Accent Line on Hover / Focus / Pin */}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-0 top-0 h-[2px] bg-accent-cobalt dark:bg-accent-lime origin-left transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+                  className={`absolute inset-x-0 top-0 h-[2px] bg-accent-strong dark:bg-accent origin-left transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
                     isPinned
                       ? 'scale-x-100'
                       : 'scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100'
@@ -429,7 +474,7 @@ export function TechOrbitShowcase() {
                         : 'opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0'
                     }`}
                   >
-                    <span className="font-mono text-[11px] font-semibold text-accent-cobalt dark:text-accent-lime whitespace-nowrap">
+                    <span className="font-mono text-[11px] font-semibold text-accent-strong dark:text-accent whitespace-nowrap">
                       {skill.proficiency}
                     </span>
                     <span className="flex items-center gap-0.5" aria-hidden="true">
@@ -438,7 +483,7 @@ export function TechOrbitShowcase() {
                           key={step}
                           className={`h-1 w-2.5 rounded-xs ${
                             step <= bars
-                              ? 'bg-accent-cobalt dark:bg-accent-lime'
+                              ? 'bg-accent-strong dark:bg-accent'
                               : 'bg-light-outline dark:bg-dark-outline'
                           }`}
                         />

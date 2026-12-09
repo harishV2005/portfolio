@@ -1,3 +1,4 @@
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { EXPERIENCES } from '../../data/portfolio';
 
 export function ExperienceSection() {
@@ -7,7 +8,7 @@ export function ExperienceSection() {
       className="scroll-mt-16 md:scroll-mt-20 max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24 border-b border-light-outline dark:border-dark-outline"
     >
       <div className="flex flex-col gap-3 mb-10 md:mb-14">
-        <span className="font-mono text-mono-sm text-accent-cobalt dark:text-accent-lime">
+        <span className="font-mono text-mono-sm text-accent-strong dark:text-accent">
           Experience
         </span>
         <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
@@ -49,24 +50,20 @@ export function ExperienceSection() {
                       href={exp.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-accent-cobalt text-on-accent-cobalt dark:bg-accent-lime dark:text-on-accent-lime hover:opacity-90 font-mono text-mono-sm font-semibold transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cobalt"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-accent-strong text-on-accent-strong dark:bg-accent dark:text-on-accent hover:opacity-90 font-mono text-mono-sm font-semibold transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
                     >
                       <span>Live Demo</span>
-                      <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                        arrow_outward
-                      </span>
+                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                     </a>
                   )}
                   <a
                     href={exp.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-light-on-surface dark:bg-dark-on-surface text-light-surface dark:text-dark-surface hover:bg-accent-lime hover:text-on-accent-lime font-mono text-mono-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cobalt"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-light-on-surface dark:bg-dark-on-surface text-light-surface dark:text-dark-surface hover:bg-accent hover:text-on-accent font-mono text-mono-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
                   >
                     <span>Repository</span>
-                    <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                      arrow_outward
-                    </span>
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -82,7 +79,7 @@ export function ExperienceSection() {
                       <span
                         className={
                           metric.highlight
-                            ? 'text-accent-cobalt dark:text-accent-lime font-semibold text-title-lg'
+                            ? 'text-accent-strong dark:text-accent font-semibold text-title-lg'
                             : 'text-light-on-surface dark:text-dark-on-surface font-semibold text-title-lg'
                         }
                       >
@@ -105,14 +102,12 @@ export function ExperienceSection() {
               </div>
 
               <details className="pt-2 group">
-                <summary className="inline-flex items-center gap-2 cursor-pointer list-none font-mono text-mono-sm text-accent-cobalt dark:text-accent-lime hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cobalt rounded-xs">
+                <summary className="inline-flex items-center gap-2 cursor-pointer list-none font-mono text-mono-sm text-accent-strong dark:text-accent hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong rounded-xs">
                   <span>Read implementation notes</span>
-                  <span
-                    className="material-symbols-outlined text-body-md transition-transform duration-150 group-open:rotate-180"
+                  <ChevronDown
+                    className="w-4 h-4 transition-transform duration-150 group-open:rotate-180"
                     aria-hidden="true"
-                  >
-                    expand_more
-                  </span>
+                  />
                 </summary>
                 <div className="mt-4 pl-4 border-l border-light-outline dark:border-dark-outline flex flex-col gap-2.5 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
                   {exp.details.map((detail) => (

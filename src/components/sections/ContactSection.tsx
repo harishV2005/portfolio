@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Check, Copy, Download } from 'lucide-react';
+import { RESUME_URL } from '../../data/portfolio';
 
 export function ContactSection() {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -20,9 +22,7 @@ export function ContactSection() {
     >
       <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-6 md:gap-10">
         <div className="flex flex-col gap-3 md:gap-4">
-          <span className="font-mono text-mono-sm text-accent-lime">
-            Contact
-          </span>
+          <span className="font-mono text-mono-sm text-accent">Contact</span>
           <h2 className="font-display text-headline-lg-mobile md:text-display-lg text-light-surface dark:text-dark-on-surface max-w-3xl text-balance">
             Have an interesting problem? Let&apos;s build something.
           </h2>
@@ -35,7 +35,7 @@ export function ContactSection() {
         <div className="flex flex-wrap items-center gap-4">
           <a
             href="mailto:harishvenkatachalam21@gmail.com"
-            className="font-mono md:font-headline text-body-md md:text-headline-lg text-accent-lime underline md:no-underline md:hover:underline underline-offset-8 break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-lime rounded-xs"
+            className="font-mono md:font-headline text-body-md md:text-headline-lg text-accent underline md:no-underline md:hover:underline underline-offset-8 break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-xs"
           >
             harishvenkatachalam21@gmail.com
           </a>
@@ -43,28 +43,32 @@ export function ContactSection() {
             type="button"
             onClick={handleCopyEmail}
             aria-label="Copy email address"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-dark-outline text-dark-on-surface-variant hover:text-light-surface hover:border-accent-lime font-mono text-mono-sm transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-dark-outline text-dark-on-surface-variant hover:text-light-surface hover:border-accent font-mono text-mono-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-              {copiedEmail ? 'check' : 'content_copy'}
-            </span>
+            {copiedEmail ? (
+              <Check className="w-4 h-4" aria-hidden="true" />
+            ) : (
+              <Copy className="w-4 h-4" aria-hidden="true" />
+            )}
             <span>{copiedEmail ? 'Copied' : 'Copy'}</span>
           </button>
         </div>
 
         <div className="flex flex-col md:flex-row md:flex-wrap md:items-center justify-between gap-6 pt-4 md:pt-6 border-t border-dark-outline">
-          <div className="flex flex-wrap items-center gap-6 font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
+          <div className="flex flex-wrap items-center gap-6 font-mono text-mono-sm text-dark-on-surface-variant">
             <a
-              href="tel:+919025048901"
-              className="hover:text-light-surface dark:hover:text-dark-on-surface transition-colors"
+              href="https://www.linkedin.com/in/harishdharani/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-light-surface dark:hover:text-dark-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-xs"
             >
-              Phone: +91 9025048901
+              LinkedIn: linkedin.com/in/harishdharani
             </a>
             <a
               href="https://github.com/harishV2005"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline hover:text-light-surface dark:hover:text-dark-on-surface transition-colors"
+              className="hover:text-light-surface dark:hover:text-dark-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-xs"
             >
               GitHub: github.com/harishV2005
             </a>
@@ -72,32 +76,32 @@ export function ContactSection() {
               href="https://leetcode.com/u/Harish5057/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline hover:text-light-surface dark:hover:text-dark-on-surface transition-colors"
+              className="hover:text-light-surface dark:hover:text-dark-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-xs"
             >
               LeetCode: leetcode.com/u/Harish5057
-            </a>
-            <a
-              href="https://www.linkedin.com/in/harishdharani/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden md:inline hover:text-light-surface dark:hover:text-dark-on-surface transition-colors"
-            >
-              LinkedIn: linkedin.com/in/harishdharani
             </a>
           </div>
 
           <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 md:gap-4">
             <a
               href="mailto:harishvenkatachalam21@gmail.com"
-              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 md:py-3.5 rounded-sm bg-accent-lime text-on-accent-lime font-mono text-label-lg uppercase font-semibold hover:opacity-90 transition-opacity text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-lime"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 md:py-3.5 rounded-sm bg-accent text-on-accent font-mono text-label-lg uppercase font-semibold hover:opacity-90 transition-opacity text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <span>Send an Email</span>
+            </a>
+            <a
+              href={RESUME_URL}
+              download="Harish_V_Resume.pdf"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 md:py-3.5 rounded-sm border border-dark-outline text-light-surface dark:text-dark-on-surface font-mono text-label-lg uppercase hover:border-accent transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <Download className="w-4 h-4" aria-hidden="true" />
+              <span>Download Resume</span>
             </a>
             <a
               href="https://www.linkedin.com/in/harishdharani/"
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 md:py-3.5 rounded-sm border border-dark-outline text-light-surface dark:text-dark-on-surface font-mono text-label-lg uppercase hover:border-accent-lime transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-lime"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 md:py-3.5 rounded-sm border border-dark-outline text-light-surface dark:text-dark-on-surface font-mono text-label-lg uppercase hover:border-accent transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <span>View LinkedIn</span>
             </a>
@@ -105,7 +109,7 @@ export function ContactSection() {
               href="https://github.com/harishV2005"
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 md:py-3.5 rounded-sm border border-dark-outline text-light-surface dark:text-dark-on-surface font-mono text-label-lg uppercase hover:border-accent-lime transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-lime"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 md:py-3.5 rounded-sm border border-dark-outline text-light-surface dark:text-dark-on-surface font-mono text-label-lg uppercase hover:border-accent transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <span>View GitHub</span>
             </a>
@@ -113,7 +117,7 @@ export function ContactSection() {
               href="https://leetcode.com/u/Harish5057/"
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 md:py-3.5 rounded-sm border border-dark-outline text-light-surface dark:text-dark-on-surface font-mono text-label-lg uppercase hover:border-accent-lime transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-lime"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 md:py-3.5 rounded-sm border border-dark-outline text-light-surface dark:text-dark-on-surface font-mono text-label-lg uppercase hover:border-accent transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <span>View LeetCode</span>
             </a>

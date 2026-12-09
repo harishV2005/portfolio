@@ -16,10 +16,10 @@ export function PortfolioView({ onNavigateView }: PortfolioViewProps) {
   return (
     <main id="main-content" className="flex-1">
       <HeroSection />
+      <ProjectsSection onNavigateView={onNavigateView} />
+      <ExperienceSection />
       <AboutSection />
       <SkillsSection />
-      <ExperienceSection />
-      <ProjectsSection onNavigateView={onNavigateView} />
       <MilestonesAndEducationSection />
       <ContactSection />
     </main>
